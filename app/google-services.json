@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "935238833109",
+    "project_id": "gestion-de-rendez-vous-3ec46",
+    "storage_bucket": "gestion-de-rendez-vous-3ec46.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:935238833109:android:09668c3e1777fb2c3d635c",
+        "android_client_info": {
+          "package_name": "com.exampl.gestionderendez_vous"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRRVQcNI0_gdXx_y00Mkn-RW2gHN3zu6E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:935238833109:android:a10cbc489e7345e03d635c",
+        "android_client_info": {
+          "package_name": "com.example.gestionderendez_vous"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRRVQcNI0_gdXx_y00Mkn-RW2gHN3zu6E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
