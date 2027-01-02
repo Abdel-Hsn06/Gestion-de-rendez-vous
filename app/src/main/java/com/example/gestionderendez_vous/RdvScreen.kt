@@ -36,7 +36,7 @@ fun RdvScreen() {
 
     DisposableEffect(collection) {
         val listener = collection?.addSnapshotListener { data, erreur ->
-            if (erreur != null) message = "Impossible de charger les rendez-vous."
+            if (erreur != null) message = t("Impossible de charger les rendez-vous.", "Unable to load appointments.")
             else liste = data?.documents?.map {
                 Rdv(it.id, it.getString("nom") ?: "",
                     it.getString("date") ?: "", it.getString("heure") ?: "")
@@ -51,10 +51,10 @@ fun RdvScreen() {
             shape = RoundedCornerShape(24.dp)
         ) {
             Column(Modifier.padding(16.dp)) {
-                Text("Mes Rendez-vous", style = MaterialTheme.typography.headlineSmall,
+                Text(t("Mes Rendez-vous", "My Appointments"), style = MaterialTheme.typography.headlineSmall,
                     fontWeight = FontWeight.Bold)
                 OutlinedTextField(nom, { nom = it }, Modifier.fillMaxWidth(),
-                    label = { Text("Nom") }, singleLine = true)
+                    label = { Text(t("Nom", "Name")) }, singleLine = true)
 
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedButton(onClick = {
@@ -67,7 +67,7 @@ fun RdvScreen() {
                         )
                         dialog.datePicker.minDate = cal.timeInMillis
                         dialog.show()
-                    }, Modifier.weight(1f)) { Text(date.ifBlank { "📅 Date" }) }
+                    }, Modifier.weight(1f)) { Text(date.ifBlank { t("📅 Date", "📅 Date") }) }
 
                     OutlinedButton(onClick = {
                         TimePickerDialog(
@@ -75,18 +75,18 @@ fun RdvScreen() {
                             { _, h, min -> heure = "%02d:%02d".format(h, min) },
                             9, 0, true
                         ).show()
-                    }, Modifier.weight(1f)) { Text(heure.ifBlank { "🕘 Heure" }) }
+                    }, Modifier.weight(1f)) { Text(heure.ifBlank { t("🕘 Heure", "🕘 Time") }) }
                 }
 
                 Button(onClick = {
                     if (nom.isBlank() || date.isBlank() || heure.isBlank()) {
-                        message = "Veuillez remplir tous les champs."
+                        message = t("Veuillez remplir tous les champs.", "Please fill in all fields.")
                     } else {
                         collection?.add(mapOf("nom" to nom, "date" to date, "heure" to heure))
-                            ?.addOnFailureListener { message = "L'enregistrement a échoué." }
+                            ?.addOnFailureListener { message = t("L'enregistrement a échoué.", "Saving failed.") }
                         nom = ""; date = ""; heure = ""; message = ""
                     }
-                }, Modifier.fillMaxWidth()) { Text("Ajouter") }
+                }, Modifier.fillMaxWidth()) { Text(t("Ajouter", "Add")) }
 
                 if (message.isNotEmpty()) Text(message, color = MaterialTheme.colorScheme.error)
 
@@ -96,10 +96,10 @@ fun RdvScreen() {
                             Row(Modifier.padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
                                     Text(rdv.nom, fontWeight = FontWeight.Bold)
-                                    Text("${rdv.date} à ${rdv.heure}")
+                                    Text("${rdv.date} ${t("à", "at")} ${rdv.heure}")
                                 }
                                 TextButton(onClick = { collection?.document(rdv.id)?.delete() }) {
-                                    Text("Supprimer")
+                                    Text(t("Supprimer", "Delete"))
                                 }
                             }
                         }

@@ -16,20 +16,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.example.gestionderendez_vous.ui.theme.GestionDeRendezvousTheme
 import androidx.compose.runtime.setValue
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             GestionDeRendezvousTheme {
-                var connecte by remember {
-                    mutableStateOf(
-                        getSharedPreferences("login", MODE_PRIVATE).getBoolean("rester", false) &&
-                                com.google.firebase.auth.FirebaseAuth.getInstance().currentUser != null
-                    )
-                }
+                var connecte by remember { mutableStateOf(false) }
                 if (connecte) RdvScreen()
                 else LoginScreen(onConnect = { connecte = true })
+                if (connecte) RdvScreen()
+                else LoginScreen(onConnect = { connecte = true })
+                Langue.charger(this)
             }
         }
     }
